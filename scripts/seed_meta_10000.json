@@ -1,0 +1,17 @@
+{
+  "volume": 10000,
+  "timestamp": "2026-06-14T23:21:10.763Z",
+  "modelA": {
+    "sampleEventoId": "6a2f374f62b5513ec142f30e",
+    "sampleFechaId": "6a2f374f62b5513ec142f505",
+    "sampleBoletoId": "6a2f374f62b5513ec142f907",
+    "sampleUsuarioId": "6a2f375a62b5513ec143dd83"
+  },
+  "modelB": {
+    "sampleEventoId": "6a2f375c62b5513ec143fb7d",
+    "sampleFechaId": "FECHA-0-0",
+    "sampleBoletoId": "TICKET-0-0",
+    "sampleEventoParaBoleto": "6a2f375c62b5513ec143fb7d",
+    "sampleUsuarioId": "6a2f376562b5513ec14497be"
+  }
+}

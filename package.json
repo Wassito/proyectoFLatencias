@@ -1,0 +1,32 @@
+{
+  "name": "mongodb-latency-experiment",
+  "version": "1.0.0",
+  "description": "Medición de latencia en MongoDB con Node.js y Mongoose - Sistema de Gestión de Eventos y Boletos",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js",
+    "seed:1000": "node scripts/seed.js 1000",
+    "seed:10000": "node scripts/seed.js 10000",
+    "seed:100000": "node scripts/seed.js 100000",
+    "experiment": "node scripts/runExperiment.js",
+    "experiment:1000": "node scripts/runExperiment.js 1000",
+    "experiment:10000": "node scripts/runExperiment.js 10000",
+    "experiment:100000": "node scripts/runExperiment.js 100000",
+    "full-experiment": "node scripts/runFullExperiment.js",
+    "stats": "node scripts/calculateStats.js",
+    "report": "node scripts/generateReport.js"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "cors": "^2.8.5",
+    "csv-writer": "^1.6.0",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-async-errors": "^3.1.1",
+    "mongoose": "^8.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "volume": 100000,
+  "timestamp": "2026-06-14T23:55:18.223Z",
+  "modelA": {
+    "sampleEventoId": "6a2f3ec72e2aa81b0c10c5c7",
+    "sampleFechaId": "6a2f3ec82e2aa81b0c10c7be",
+    "sampleBoletoId": "6a2f3ec82e2aa81b0c10cbac",
+    "sampleUsuarioId": "6a2f3f0d2e2aa81b0c19f28e"
+  },
+  "modelB": {
+    "sampleEventoId": "6a2f3f1b2e2aa81b0c1b1e3e",
+    "sampleFechaId": "FECHA-0-0",
+    "sampleBoletoId": "TICKET-0-0",
+    "sampleEventoParaBoleto": "6a2f3f1b2e2aa81b0c1b1e3e",
+    "sampleUsuarioId": "6a2f3f572e2aa81b0c213b8f"
+  }
+}

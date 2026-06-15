@@ -1,0 +1,58 @@
+================================================================================
+CONCLUSIÓN TÉCNICA
+================================================================================
+
+El experimento realizado consistió en 2,100 mediciones de latencia, distribuidas 
+en 35 iteraciones por endpoint, para 10 endpoints (5 de lectura y 5 de 
+escritura) en volúmenes de datos (1,000, 10,000 y 100,000 documentos). Se 
+comparó un Modelo A referenciado (propuesta original con seis colecciones 
+relacionadas) contra un Modelo B optimizado (cinco colecciones con embedding 
+de fechas y boletos dentro del evento, snapshots de usuario y evento en 
+órdenes y asistentes, y una colección separada para inventario de boletos).
+
+A nivel global, la latencia fue de 331.2 ms para el Modelo A y 337.1 ms para 
+el Modelo B. Estos valores parecen casi idénticos porque ambos promedios están 
+dominados por el endpoint R1 el cual, al alcanzar los 100,000 documentos, 
+supera los 7 segundos de latencia en ambos modelos. Por esta razón, el análisis 
+relevante no está en el promedio global, sino en la comparación endpoint por 
+endpoint y volumen por volumen.
+
+El hallazgo más significativo del experimento se dio en el endpoint R5 
+(Consulta de asistentes por fecha de evento) con el volumen de 10,000 
+documentos: El modelo B fue 50.6% más rápido en latencia media (59.51 ms 
+frente a 120.48 ms) y 52.5% más rápido en el percentil 95. Esta mejora se 
+explica directamente por la eliminación del 'populate' hacia las colecciones 
+de usuarios y boletos, gracias a que el Modelo B incluye un snapshot mínimo 
+de esos datos directamente en cada documento de asistente. Considerando que 
+esta consulta es crítica para operaciones de check-in en vivo durante un 
+evento, esta diferencia tiene un impacto operativo relevante.
+
+En cuanto a los endpoints de lectura R2 a R5 sobre el volumen de 100,000 
+documentos, el modelo B mostró mejoras consistentes aunque moderadas, entre 
+1% y 2.3% en la latencia media. Esto confirma que las decisiones de embedding 
+y reducción de 'joins' favorecen ligeramente el rendimiento de lectura a mayor 
+escala, aunque el efecto se ve atenuado por la latencia de red hacia MongoDB 
+Atlas (que ronda los 58-60 ms) y representa la mayor parte del tiempo total de 
+respuesta en ese entorno.
+
+Respecto a las operaciones de escritura, contrario a lo que se podría asumir, 
+el Modelo B no presentó penalización significativa por mantener snapshots y 
+subdocumentos embebidos:
+
+* Volumen de 1,000 documentos: Los endpoints W2 (crear evento) y W3 (procesar 
+  orden) fueron entre 9% y 10% más rápidos en media con el Modelo B, y entre 
+  34% y 35% más rápidos en el percentil 95, mostrando además menor variabilidad 
+  (coeficiente de variación más bajo).
+  
+* Volumen de 10,000 documentos: El Modelo A resultó ligeramente más rápido en 
+  la mayoría de endpoints de lectura y escritura (diferencias entre 0.2% y 
+  8.7%), con la notable excepción de R5, donde el Modelo B mantuvo su ventaja.
+  
+* Volumen de 100,000 documentos: Los endpoints W1, W4 y W5 favorecieron 
+  ligeramente al Modelo B, con mejoras de hasta 6.7% en media y 15.5% en P95 
+  para W1.
+
+Un hallazgo transversal e independiente del modelo de datos fue el 
+comportamiento del endpoint R1, que lista eventos sin paginación: al llegar a 
+100,000 documentos, ambos modelos superaron los 7 segundos de latencia 
+(Modelo A: 7,0
